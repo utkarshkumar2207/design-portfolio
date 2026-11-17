@@ -125,9 +125,9 @@
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
-.about-body-section:last-of-type {
+.about-body-section:nth-of-type(4),
+.about-body-section[aria-labelledby="tools-heading"] {
   border-bottom: none;
-  padding-bottom: var(--space-12);
 }
 
 /* Adjust footer margin on about page to prevent duplicate huge gap */
@@ -467,7 +467,7 @@
    ========================================================================== */
 .contact-section {
   padding: var(--space-20) 0 0;
-  margin-top: var(--space-20);
+  margin-top: 0;
   margin-bottom: 0;
   border-top: 1px solid var(--color-border-subtle);
 }

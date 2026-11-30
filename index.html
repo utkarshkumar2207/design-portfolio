@@ -32,11 +32,11 @@
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="css/tokens.css?v=13">
   <link rel="stylesheet" href="css/reset.css?v=13">
-  <link rel="stylesheet" href="css/components.css?v=34">
-  <link rel="stylesheet" href="css/home.css?v=66">
+  <link rel="stylesheet" href="css/components.css?v=37">
+  <link rel="stylesheet" href="css/home.css?v=88">
 
   <!-- Main JavaScript Module -->
-  <script src="js/main.js?v=10" defer></script>
+  <script src="js/main.js?v=15" defer></script>
 </head>
 
 <body>
@@ -56,7 +56,6 @@
         <ul class="nav-list" role="list">
           <li class="nav-item-mobile-only"><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="#work" class="nav-link">Case Studies</a></li>
-          <li><a href="#explorations" class="nav-link">Explorations</a></li>
           <li><a href="about.html" class="nav-link">About</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -103,7 +102,7 @@
           <div class="hero-center-portrait">
             <div class="hero-portrait-frame-dominic">
               <picture>
-                <source media="(max-width: 768px)" srcset="assets/images/hero-utkarsh-mobile.png?v=14">
+                <source media="(max-width: 768px)" srcset="assets/images/hero-utkarsh-mobile.png?v=15">
                 <img src="assets/images/hero-utkarsh-dominic-clean.png?v=6" alt="Utkarsh Kumar Singh — Brand &amp; UI/UX Designer" class="hero-portrait-img-dominic" width="1600" height="1350">
               </picture>
             </div>
@@ -184,97 +183,117 @@
       <div class="section-container">
 
         <header class="section-header">
-          <h2 id="work-heading" class="section-title">Client Project Case Studies</h2>
+          <h2 id="work-heading" class="section-title">I could make pretty screens all day, but there is more to what makes a product successful</h2>
           <p class="section-description">
-            Presenting some of the key client projects I have worked on which has challenged my thinking, creativity, and people skills.
+            Selected work across brand, product, and front-end craft.
           </p>
         </header>
 
-        <div class="projects-stack">
+        <!-- Desktop Editorial Hover List (> 1024px) -->
+        <div class="ds-work-list-desktop">
+          <ul class="ds-work-list" role="list">
+            <li class="ds-work-item">
+              <a href="work/pola-vida.html" class="ds-work-row" data-work-index="0">
+                <h3 class="ds-work-title"><span><span class="ds-work-num">01</span> Pola Vida</span></h3>
+                <p class="ds-work-role">Product Design &amp; Front&#8209;End Development</p>
+              </a>
+            </li>
 
-          <!-- Project 01: Yarden Jewelry -->
-          <a href="work/yarden-jewelry.html" class="project-card-asymmetric project-card-yarden" aria-labelledby="project-yarden-title">
-            <div class="project-card-media">
-              <img src="assets/images/yarden-logo.png" alt="Yarden Jewelry brand logo"
-                width="1000" height="275" loading="lazy">
-            </div>
+            <li class="ds-work-item">
+              <a href="work/razorpay-corporate-card.html" class="ds-work-row" data-work-index="1">
+                <h3 class="ds-work-title"><span><span class="ds-work-num">02</span> Razorpay Corporate Card</span></h3>
+                <p class="ds-work-role">Interaction &amp; 3D Design</p>
+              </a>
+            </li>
 
-            <div class="project-card-body">
-              <div>
-                <h3 id="project-yarden-title" class="project-card-title">
-                  <span>Yarden Jewelry: E&#8209;commerce Brand Design</span>
-                </h3>
+            <li class="ds-work-item">
+              <a href="work/yarden-jewelry.html" class="ds-work-row" data-work-index="2">
+                <h3 class="ds-work-title"><span><span class="ds-work-num">03</span> Yarden Jewelry</span></h3>
+                <p class="ds-work-role">E&#8209;commerce Brand Design</p>
+              </a>
+            </li>
 
-                <p class="project-card-summary">
-                  Turned around client dissatisfaction by diagnosing misaligned branding through asynchronous WhatsApp
-                  collaboration, establishing a high-contrast luxury aesthetic, and securing client approval
-                  with an agreed +$100 implementation scope.
-                </p>
-              </div>
-            </div>
-          </a>
-
-          <!-- Project 02: Beresheet Dead Sea -->
-          <a href="work/beresheet-dead-sea.html" class="project-card-asymmetric project-card-beresheet" aria-labelledby="project-beresheet-title">
-            <div class="project-card-media">
-              <img src="assets/images/beresheet-logo.png" alt="Beresheet Dead Sea brand logo"
-                width="365" height="61" loading="lazy">
-            </div>
-
-            <div class="project-card-body">
-              <div>
-                <h3 id="project-beresheet-title" class="project-card-title">
-                  <span>Beresheet Dead Sea: E&#8209;commerce Product Design</span>
-                </h3>
-
-                <p class="project-card-summary">
-                  Improved product-page experiences with a conversion-focused approach, designing interactive
-                  before-and-after comparisons, product-specific skincare content, and customer video sections to help
-                  shoppers understand product benefits and make more informed purchase decisions.
-                </p>
-              </div>
-            </div>
-          </a>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         Section 2: Design Explorations
-         ====================================================================== -->
-    <section id="explorations" class="explorations-section" aria-labelledby="explorations-heading">
-      <div class="section-container">
-
-        <header class="section-header">
-          <h2 id="explorations-heading" class="section-title">Design Explorations</h2>
-          <p class="section-description">
-            Personal projects driven by curiosity, experimentation, and a passion for creating meaningful digital experiences.
-          </p>
-        </header>
-
-        <div class="explorations-stack">
-          <!-- Razorpay Corporate Card Exploration -->
-          <a href="https://razorpay-corporate-card.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-card-asymmetric project-card-razorpay" aria-labelledby="exploration-razorpay-title">
-            <div class="project-card-media">
-              <img src="assets/images/razorpay-logo.svg" alt="Razorpay brand logo"
-                width="1896" height="401" loading="lazy">
-            </div>
-
-            <div class="project-card-body">
-              <div>
-                <h3 id="exploration-razorpay-title" class="project-card-title">
-                  <span>Razorpay Corporate Card</span>
-                </h3>
-
-                <p class="project-card-summary">
-                  Designed an immersive, interactive corporate card showcase featuring real-time 3D physics, interactive reward benefits, dynamic lighting shaders, and precision micro-interactions built for high-growth startups.
-                </p>
-              </div>
-            </div>
-          </a>
+            <li class="ds-work-item">
+              <a href="work/beresheet-dead-sea.html" class="ds-work-row" data-work-index="3">
+                <h3 class="ds-work-title"><span><span class="ds-work-num">04</span> Beresheet Dead Sea</span></h3>
+                <p class="ds-work-role">E&#8209;commerce Product Design</p>
+              </a>
+            </li>
+          </ul>
         </div>
 
+        <!-- Tablet & Mobile Visual Tiles (<= 1024px) -->
+        <div class="ds-work-tiles-mobile">
+          <a href="work/pola-vida.html" class="ds-work-tile">
+            <div class="ds-tile-media ds-matte-polavida">
+              <img src="assets/images/pola-vida-preview.png?v=2" alt="Pola Vida holistic wellness platform showcase" loading="lazy">
+            </div>
+            <h3 class="ds-tile-title"><span class="ds-work-num">01</span> Pola Vida</h3>
+            <div class="ds-tile-stripe"></div>
+            <div class="ds-tile-meta">
+              <span>Product Design &amp; Front&#8209;End Development</span>
+              <span>2026</span>
+            </div>
+          </a>
+
+          <a href="work/razorpay-corporate-card.html" class="ds-work-tile">
+            <div class="ds-tile-media ds-matte-razorpay">
+              <img src="assets/images/razorpay-showcase-preview.jpg" alt="Razorpay Corporate Card 3D showcase" loading="lazy">
+            </div>
+            <h3 class="ds-tile-title"><span class="ds-work-num">02</span> Razorpay Corporate Card</h3>
+            <div class="ds-tile-stripe"></div>
+            <div class="ds-tile-meta">
+              <span>Interaction &amp; 3D Design</span>
+              <span>2025</span>
+            </div>
+          </a>
+
+          <a href="work/yarden-jewelry.html" class="ds-work-tile">
+            <div class="ds-tile-media ds-matte-yarden">
+              <img src="assets/images/yarden/yarden-case-study-hero.png" alt="Yarden Jewelry website showcase" loading="lazy">
+            </div>
+            <h3 class="ds-tile-title"><span class="ds-work-num">03</span> Yarden Jewelry</h3>
+            <div class="ds-tile-stripe"></div>
+            <div class="ds-tile-meta">
+              <span>E&#8209;commerce Brand Design</span>
+              <span>2025</span>
+            </div>
+          </a>
+
+          <a href="work/beresheet-dead-sea.html" class="ds-work-tile">
+            <div class="ds-tile-media ds-matte-beresheet">
+              <img src="assets/images/Soft Minimal Dead Sea Mask Shop.png" alt="Beresheet Dead Sea product page showcase" loading="lazy">
+            </div>
+            <h3 class="ds-tile-title"><span class="ds-work-num">04</span> Beresheet Dead Sea</h3>
+            <div class="ds-tile-stripe"></div>
+            <div class="ds-tile-meta">
+              <span>E&#8209;commerce Product Design</span>
+              <span>2025</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Floating Cursor Reel Preview & Magnetic "View" Pill (Desktop) -->
+        <div class="ds-float-cursor-root" aria-hidden="true">
+          <div class="ds-float-preview">
+            <div class="ds-float-reel">
+              <div class="ds-float-slide ds-matte-polavida">
+                <img src="assets/images/pola-vida-preview.png?v=2" alt="">
+              </div>
+              <div class="ds-float-slide ds-matte-razorpay">
+                <img src="assets/images/razorpay-showcase-preview.jpg" alt="">
+              </div>
+              <div class="ds-float-slide ds-matte-yarden">
+                <img src="assets/images/yarden/yarden-case-study-hero.png" alt="">
+              </div>
+              <div class="ds-float-slide ds-matte-beresheet">
+                <img src="assets/images/Soft Minimal Dead Sea Mask Shop.png" alt="">
+              </div>
+            </div>
+          </div>
+          <div class="ds-float-btn"></div>
+          <div class="ds-float-btn-label">View</div>
+        </div>
       </div>
     </section>
 
@@ -356,7 +375,6 @@
           <h4 class="footer-heading">Navigation</h4>
           <ul class="footer-nav-list" role="list">
             <li><a href="#work" class="footer-nav-link">Case Studies</a></li>
-            <li><a href="#explorations" class="footer-nav-link">Explorations</a></li>
             <li><a href="about.html" class="footer-nav-link">About</a></li>
             <li><a href="#contact" class="footer-nav-link">Contact</a></li>
           </ul>

@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyEmail();
   initSmoothScroll();
   initVideoFeatures();
+  initWorkHoverReel();
 });
 
 /**
@@ -299,4 +300,390 @@ function initVideoFeatures() {
       }
     }, { passive: true });
   }
+}
+
+
+/**
+ * 5. Seamless Client-Side Page Transition (Dennis Snellenberg Style)
+ * Keeps the curved dark curtain alive across page swaps via fetch() + pushState()
+ * so there is zero browser tear-down, flash, or stutter.
+ */
+(function initPageTransitions() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) return;
+
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  let isTransitioning = false;
+
+  function getPageLabel(url, linkEl) {
+    const path = url.pathname.toLowerCase();
+    if (path.endsWith('/') || path.endsWith('/index.html')) return 'Home';
+    if (path.endsWith('/about.html')) return 'About';
+    if (path.includes('beresheet-dead-sea')) return 'Beresheet Dead Sea';
+    if (path.includes('yarden-jewelry')) return 'Yarden Jewelry';
+    if (path.includes('razorpay-corporate-card')) return 'Razorpay Corporate Card';
+    if (path.includes('pola-vida')) return 'Pola Vida';
+    const text = linkEl ? linkEl.textContent.trim() : '';
+    return text || 'Portfolio';
+  }
+
+  function createCurtain() {
+    let curtain = document.querySelector('.page-transition-curtain');
+    if (curtain) return curtain;
+
+    curtain = document.createElement('div');
+    curtain.className = 'page-transition-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    curtain.innerHTML =
+      '<div class="pt-curve-wrap top"><div class="pt-curve"></div></div>' +
+      '<div class="pt-label"><span class="pt-text"></span></div>' +
+      '<div class="pt-curve-wrap bottom"><div class="pt-curve"></div></div>';
+    document.body.appendChild(curtain);
+    return curtain;
+  }
+
+  function syncStylesheets(newDoc, targetUrl) {
+    const coreNames = ['tokens.css', 'reset.css', 'components.css'];
+    const existingLinks = Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'));
+    const newLinks = Array.from(newDoc.head.querySelectorAll('link[rel="stylesheet"]'));
+
+    const desiredHrefs = new Set();
+    const loadPromises = [];
+
+    newLinks.forEach(function (link) {
+      const rawHref = link.getAttribute('href');
+      if (!rawHref) return;
+      const absHref = new URL(rawHref, targetUrl.href).href;
+      if (absHref.includes('fonts.googleapis.com')) return;
+      desiredHrefs.add(absHref);
+
+      const alreadyLoaded = existingLinks.some(function (el) {
+        return el.href === absHref;
+      });
+      if (!alreadyLoaded) {
+        const newLink = document.createElement('link');
+        newLink.rel = 'stylesheet';
+        newLink.href = absHref;
+        loadPromises.push(new Promise(function (resolve) {
+          newLink.onload = resolve;
+          newLink.onerror = resolve;
+          setTimeout(resolve, 400);
+        }));
+        document.head.appendChild(newLink);
+      }
+    });
+
+    existingLinks.forEach(function (el) {
+      if (!el.href || el.href.includes('fonts.googleapis.com')) return;
+      const isCore = coreNames.some(function (name) {
+        return el.href.includes(name);
+      });
+      if (!isCore && !desiredHrefs.has(el.href)) {
+        el.remove();
+      }
+    });
+
+    return Promise.all(loadPromises);
+  }
+
+  function runPageScripts(newDoc, targetUrl) {
+    const scripts = Array.from(newDoc.querySelectorAll('script[src]'));
+    scripts.forEach(function (s) {
+      const rawSrc = s.getAttribute('src');
+      if (!rawSrc || rawSrc.includes('main.js') || rawSrc.includes('gtm.js')) return;
+      const absSrc = new URL(rawSrc, targetUrl.href).href;
+      const scriptEl = document.createElement('script');
+      scriptEl.src = absSrc;
+      document.body.appendChild(scriptEl);
+    });
+  }
+
+  function reinitPageFeatures() {
+    if (typeof initMobileNav === 'function') initMobileNav();
+    if (typeof initActiveNavObserver === 'function') initActiveNavObserver();
+    if (typeof initCopyEmail === 'function') initCopyEmail();
+    if (typeof initSmoothScroll === 'function') initSmoothScroll();
+    if (typeof initVideoFeatures === 'function') initVideoFeatures();
+    if (typeof initWorkHoverReel === 'function') initWorkHoverReel();
+  }
+
+  function navigateWithCurtain(targetUrl, label, pushHistory) {
+    if (isTransitioning) return;
+    isTransitioning = true;
+
+    const curtain = createCurtain();
+    const labelEl = curtain.querySelector('.pt-label');
+    const textEl = curtain.querySelector('.pt-text');
+    textEl.textContent = label;
+
+    curtain.classList.remove('is-holding', 'is-exiting');
+    labelEl.classList.remove('is-visible', 'is-fading');
+    curtain.getBoundingClientRect();
+
+    // 1. Slide curtain up from bottom
+    curtain.classList.add('is-entering');
+
+    const labelTimer = setTimeout(function () {
+      labelEl.classList.add('is-visible');
+    }, 260);
+
+    // 2. Fetch target HTML in parallel with curtain entry
+    const fetchPromise = fetch(targetUrl.href)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      });
+
+    const minWaitPromise = new Promise(function (resolve) {
+      setTimeout(resolve, 620);
+    });
+
+    Promise.all([fetchPromise, minWaitPromise])
+      .then(function (results) {
+        const html = results[0];
+        const newDoc = new DOMParser().parseFromString(html, 'text/html');
+
+        if (pushHistory) {
+          history.pushState({ url: targetUrl.href, label: label }, '', targetUrl.href);
+        }
+
+        document.title = newDoc.title;
+
+        return syncStylesheets(newDoc, targetUrl).then(function () {
+          // Swap header, main, and footer
+          const oldHeader = document.querySelector('header.site-header');
+          const newHeader = newDoc.querySelector('header.site-header');
+          if (oldHeader && newHeader) {
+            oldHeader.replaceWith(newHeader);
+          }
+
+          const oldMain = document.querySelector('main');
+          const newMain = newDoc.querySelector('main');
+          if (oldMain && newMain) {
+            oldMain.replaceWith(newMain);
+          }
+
+          const oldFooter = document.querySelector('footer');
+          const newFooter = newDoc.querySelector('footer');
+          if (oldFooter && newFooter) {
+            oldFooter.replaceWith(newFooter);
+          }
+
+          // Instant scroll behind the curtain (override html { scroll-behavior: smooth })
+          const htmlEl = document.documentElement;
+          const prevScrollBehavior = htmlEl.style.scrollBehavior;
+          htmlEl.style.scrollBehavior = 'auto';
+
+          if (targetUrl.hash) {
+            const hashTarget = document.querySelector(targetUrl.hash);
+            if (hashTarget) {
+              hashTarget.scrollIntoView({ behavior: 'instant' });
+            } else {
+              window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            }
+          } else {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          }
+
+          // Flush layout so instant scroll completes while hidden behind the curtain
+          htmlEl.offsetHeight;
+          htmlEl.style.scrollBehavior = prevScrollBehavior;
+
+          reinitPageFeatures();
+          runPageScripts(newDoc, targetUrl);
+
+          // Offset incoming content for smooth settle
+          document.documentElement.classList.add('pt-incoming');
+          curtain.getBoundingClientRect();
+
+          // 3. Fade out label and lift curtain off the top
+          const isMobile = window.innerWidth <= 768;
+          const breathDelay = isMobile ? 120 : 0;
+          const exitDuration = isMobile ? 960 : 680;
+
+          setTimeout(function () {
+            requestAnimationFrame(function () {
+              labelEl.classList.remove('is-visible');
+              labelEl.classList.add('is-fading');
+              curtain.classList.remove('is-entering');
+              curtain.classList.add('is-exiting');
+              document.documentElement.classList.add('pt-incoming-active');
+
+              setTimeout(function () {
+                curtain.remove();
+                document.documentElement.classList.remove('pt-incoming', 'pt-incoming-active');
+                isTransitioning = false;
+              }, exitDuration);
+            });
+          }, breathDelay);
+        });
+      })
+      .catch(function () {
+        clearTimeout(labelTimer);
+        window.location.href = targetUrl.href;
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+
+    const rawHref = link.getAttribute('href');
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+      return;
+    }
+    if (link.target === '_blank' || link.hasAttribute('download')) {
+      return;
+    }
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(link.href, window.location.href);
+    } catch (err) {
+      return;
+    }
+
+    if (targetUrl.origin !== window.location.origin) return;
+    if (targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) {
+      return;
+    }
+
+    e.preventDefault();
+    const label = getPageLabel(targetUrl, link);
+    navigateWithCurtain(targetUrl, label, true);
+  });
+
+  window.addEventListener('popstate', function () {
+    const targetUrl = new URL(window.location.href);
+    const label = getPageLabel(targetUrl, null);
+    navigateWithCurtain(targetUrl, label, false);
+  });
+})();
+
+
+/**
+ * 6. Dennis Snellenberg Style Work Hover Reel & 3-Speed Lerp Cursor
+ */
+function initWorkHoverReel() {
+  if (window._dsWorkReelAbort) {
+    window._dsWorkReelAbort.abort();
+    window._dsWorkReelAbort = null;
+  }
+
+  const list = document.querySelector('.ds-work-list');
+  const root = document.querySelector('.ds-float-cursor-root');
+  if (!list || !root) return;
+
+  const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)').matches;
+  if (!isDesktopPointer) return;
+
+  const preview = root.querySelector('.ds-float-preview');
+  const reel = root.querySelector('.ds-float-reel');
+  const btn = root.querySelector('.ds-float-btn');
+  const label = root.querySelector('.ds-float-btn-label');
+  const rows = Array.from(list.querySelectorAll('.ds-work-row'));
+
+  if (!preview || !reel || !btn || !label || !rows.length) return;
+
+  const controller = new AbortController();
+  const signal = controller.signal;
+  window._dsWorkReelAbort = controller;
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let px = targetX, py = targetY;
+  let bx = targetX, by = targetY;
+  let lx = targetX, ly = targetY;
+  let rafId = null;
+  let isActive = false;
+
+  function applyTransforms() {
+    preview.style.transform = 'translate3d(' + px.toFixed(2) + 'px, ' + py.toFixed(2) + 'px, 0) translate(-50%, -52%)';
+    btn.style.transform = 'translate3d(' + bx.toFixed(2) + 'px, ' + by.toFixed(2) + 'px, 0) translate(-50%, -52%)';
+    label.style.transform = 'translate3d(' + lx.toFixed(2) + 'px, ' + ly.toFixed(2) + 'px, 0) translate(-50%, -52%)';
+  }
+
+  function tick() {
+    px += (targetX - px) / 12;
+    py += (targetY - py) / 12;
+    bx += (targetX - bx) / 7;
+    by += (targetY - by) / 7;
+    lx += (targetX - lx) / 5.5;
+    ly += (targetY - ly) / 5.5;
+
+    applyTransforms();
+
+    const dist = Math.abs(targetX - px) + Math.abs(targetY - py);
+    if (isActive || dist > 0.25) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function startTicker() {
+    if (!rafId) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  list.addEventListener('mouseenter', function (e) {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!isActive) {
+      px = bx = lx = targetX;
+      py = by = ly = targetY;
+      applyTransforms();
+    }
+    isActive = true;
+    root.classList.add('is-active');
+    startTicker();
+  }, { signal: signal });
+
+  list.addEventListener('mouseleave', function () {
+    isActive = false;
+    root.classList.remove('is-active');
+  }, { signal: signal });
+
+  window.addEventListener('mousemove', function (e) {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (isActive) {
+      startTicker();
+    }
+  }, { passive: true, signal: signal });
+
+  const totalSlides = rows.length;
+  rows.forEach(function (row) {
+    row.addEventListener('mouseenter', function () {
+      const idx = parseInt(row.getAttribute('data-work-index') || '0', 10);
+      const pct = -(idx * (100 / totalSlides));
+      reel.style.transform = 'translate3d(0, ' + pct + '%, 0)';
+    }, { signal: signal });
+
+    row.addEventListener('click', function () {
+      isActive = false;
+      root.classList.remove('is-active');
+    }, { signal: signal });
+  });
+
+  window.addEventListener('scroll', function () {
+    if (!isActive) return;
+    const rect = list.getBoundingClientRect();
+    if (targetY < rect.top || targetY > rect.bottom || targetX < rect.left || targetX > rect.right) {
+      isActive = false;
+      root.classList.remove('is-active');
+    }
+  }, { passive: true, signal: signal });
+
+  signal.addEventListener('abort', function () {
+    if (rafId) cancelAnimationFrame(rafId);
+  });
 }

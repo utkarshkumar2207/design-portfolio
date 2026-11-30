@@ -89,7 +89,7 @@
   color: var(--color-ink-primary);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tighter);
-  max-width: 24ch;
+  max-width: 100%;
   margin-bottom: var(--space-4);
 }
 
@@ -97,7 +97,7 @@
   font-size: var(--text-body-lg);
   color: var(--color-ink-secondary);
   line-height: var(--leading-relaxed);
-  max-width: var(--prose-max);
+  max-width: 100%;
   margin-bottom: var(--space-10);
 }
 
@@ -167,6 +167,32 @@
   gap: var(--space-16);
   padding: var(--space-16) 0 var(--space-24);
   align-items: start;
+}
+
+.cs-content-layout--single {
+  grid-template-columns: 1fr;
+}
+
+.cs-content-layout--single .cs-prose-column {
+  max-width: 100%;
+  width: 100%;
+}
+
+.cs-content-layout--single .cs-section h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  margin-bottom: var(--space-5);
+}
+
+.cs-content-layout--single .cs-section p {
+  max-width: 100%;
+}
+
+.cs-content-layout--single .cs-section {
+  margin-bottom: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.cs-content-layout--single .cs-section:last-child {
+  margin-bottom: 0;
 }
 
 /* Sticky In-Page Navigation */
@@ -507,5 +533,455 @@
 @media (max-width: 640px) {
   .cs-metadata-matrix {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   MacBook Pro Device Frame for Case Study Video (Dennis Snellenberg Style)
+   ========================================================================== */
+.cs-macbook-wrap {
+  margin: var(--space-10) auto 0;
+  width: 86%;
+  max-width: 920px;
+}
+
+.cs-macbook-lid {
+  position: relative;
+  background: #0d0d0f;
+  border: 1.5px solid #3a3a42;
+  border-bottom: none;
+  border-radius: 18px 18px 2px 2px;
+  padding: 16px 16px 14px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.cs-macbook-screen {
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #08080a;
+  aspect-ratio: 16 / 10;
+}
+
+.cs-macbook-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cs-macbook-base {
+  position: relative;
+  height: 22px;
+  width: 114%;
+  margin-left: -7%;
+  background: linear-gradient(
+    90deg,
+    #48484f 0%,
+    #8c8d94 3%,
+    #6b6c73 8%,
+    #7e7f87 50%,
+    #6b6c73 92%,
+    #8c8d94 97%,
+    #48484f 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 2px solid #2b2b30;
+  border-radius: 3px 3px 14px 14px;
+  box-shadow:
+    inset 0 -3px 6px rgba(0, 0, 0, 0.45),
+    0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Subtle rubber feet */
+.cs-macbook-base::before,
+.cs-macbook-base::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  width: 56px;
+  height: 4px;
+  background: #1c1c20;
+  border-radius: 0 0 4px 4px;
+}
+
+.cs-macbook-base::before {
+  left: 7%;
+}
+
+.cs-macbook-base::after {
+  right: 7%;
+}
+
+.cs-macbook-lip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 13%;
+  height: 8px;
+  background: linear-gradient(180deg, #b8b9c0 0%, #8e8f96 100%);
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ==========================================================================
+   Latest iPhone Device Frames (Side-by-Side Mobile Showcase)
+   ========================================================================== */
+.cs-iphones-grid {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  margin-top: var(--space-10);
+  flex-wrap: wrap;
+}
+
+.cs-iphone-frame {
+  position: relative;
+  width: 280px;
+  max-width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+}
+
+.cs-iphone-frame::before,
+.cs-iphone-frame::after,
+.cs-iphone-dynamic-island {
+  display: none !important;
+}
+
+.cs-iphone-bezel {
+  position: relative;
+  background: transparent;
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cs-iphone-screen {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000000;
+}
+
+.cs-iphone-screen video,
+.cs-iphone-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* ==========================================================================
+   Paired Desktop Image (Left) + Mobile Screen (Right) Showcase Rows
+   ========================================================================== */
+.cs-device-pair {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: var(--space-12);
+}
+
+.cs-device-pair .cs-macbook-wrap {
+  margin: 0;
+  width: clamp(540px, 54vw, 740px);
+  max-width: none;
+  height: clamp(260px, 31vw, 420px);
+  flex: 0 1 auto;
+}
+
+.cs-device-pair .cs-macbook-wrap img {
+  height: 100% !important;
+  width: 100% !important;
+  object-fit: cover !important;
+}
+
+.cs-device-pair .cs-iphone-frame {
+  width: clamp(200px, 18vw, 250px);
+  height: clamp(260px, 31vw, 420px);
+  flex: 0 0 auto;
+}
+
+.cs-device-pair .cs-iphone-bezel,
+.cs-device-pair .cs-iphone-screen {
+  height: 100%;
+  width: 100%;
+}
+
+.cs-device-pair .cs-iphone-screen img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .cs-device-pair {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .cs-device-pair .cs-macbook-wrap {
+    width: 100%;
+    height: auto;
+  }
+
+  .cs-device-pair .cs-macbook-wrap img {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .cs-device-pair .cs-iphone-frame {
+    width: 260px;
+    height: auto;
+  }
+
+  .cs-device-pair .cs-iphone-bezel,
+  .cs-device-pair .cs-iphone-screen,
+  .cs-device-pair .cs-iphone-screen img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+/* ==========================================================================
+   Booking User Flow Diagram
+   ========================================================================== */
+.cs-flow-diagram {
+  margin-top: var(--space-8);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.cs-flow-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cs-flow-stage-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-muted);
+}
+
+.cs-flow-nodes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.cs-flow-nodes--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cs-flow-nodes--two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cs-flow-nodes--one {
+  grid-template-columns: 1fr;
+}
+
+.cs-flow-node {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cs-flow-node strong {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-ink-primary);
+}
+
+.cs-flow-node span {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--color-ink-secondary);
+  line-height: 1.4;
+}
+
+.cs-flow-node--accent {
+  border-color: var(--color-accent-cobalt-border);
+  background: rgba(255, 85, 32, 0.06);
+}
+
+.cs-flow-node--final {
+  border-color: var(--color-accent-cobalt);
+  background: rgba(255, 85, 32, 0.12);
+  text-align: center;
+}
+
+.cs-flow-connector {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--color-accent-cobalt);
+  line-height: 1;
+  padding: 0.15rem 0;
+}
+
+@media (max-width: 768px) {
+  .cs-flow-nodes,
+  .cs-flow-nodes--three,
+  .cs-flow-nodes--two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-macbook-wrap {
+    width: 90%;
+  }
+
+  .cs-macbook-lid {
+    padding: 7px 7px 6px;
+    border-radius: 10px 10px 2px 2px;
+    border-width: 1px;
+  }
+
+  .cs-macbook-base {
+    height: 11px;
+    border-radius: 2px 2px 8px 8px;
+  }
+
+  .cs-macbook-base::before,
+  .cs-macbook-base::after {
+    width: 28px;
+    height: 2px;
+    bottom: -2px;
+  }
+
+  .cs-macbook-lip {
+    height: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-iphones-grid {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .cs-iphones-grid .cs-iphone-frame {
+    width: calc(50% - 6px);
+    flex: 1 1 0;
+    border-radius: 10px;
+  }
+
+  .cs-iphones-grid .cs-iphone-bezel,
+  .cs-iphones-grid .cs-iphone-screen {
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cs-color-pairs {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    justify-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    align-items: start;
+  }
+
+  .cs-color-pairs .cs-device-pair {
+    display: contents;
+  }
+
+  .cs-color-pairs .cs-macbook-wrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+  }
+
+  .cs-color-pairs .cs-device-pair:nth-child(1) .cs-macbook-wrap {
+    grid-row: 1;
+  }
+
+  .cs-color-pairs .cs-device-pair:nth-child(2) .cs-macbook-wrap {
+    grid-row: 2;
+  }
+
+  .cs-color-pairs .cs-iphone-frame {
+    grid-row: 3;
+    width: auto;
+    height: clamp(270px, 68vw, 480px);
+    border-radius: 12px;
+    background: transparent;
+  }
+
+  .cs-color-pairs .cs-iphone-bezel,
+  .cs-color-pairs .cs-iphone-screen {
+    height: 100%;
+    width: auto;
+    background: transparent;
+    border-radius: 12px;
+  }
+
+  .cs-color-pairs .cs-iphone-screen img {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .cs-color-pairs .cs-device-pair:nth-child(1) .cs-iphone-frame {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  .cs-color-pairs .cs-device-pair:nth-child(2) .cs-iphone-frame {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .cs-color-pairs .cs-iphone-bezel,
+  .cs-color-pairs .cs-iphone-screen {
+    border-radius: 10px;
+  }
+}
+
+.cs-flow-svg-desktop {
+  display: block;
+}
+
+.cs-flow-svg-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .cs-flow-svg-desktop {
+    display: none !important;
+  }
+
+  .cs-flow-svg-mobile {
+    display: block !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .cs-color-pairs {
+    row-gap: var(--space-8);
   }
 }

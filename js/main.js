@@ -370,23 +370,23 @@ function initVideoFeatures() {
         loadPromises.push(new Promise(function (resolve) {
           newLink.onload = resolve;
           newLink.onerror = resolve;
-          setTimeout(resolve, 400);
+          setTimeout(resolve, 3000);
         }));
         document.head.appendChild(newLink);
       }
     });
 
-    existingLinks.forEach(function (el) {
-      if (!el.href || el.href.includes('fonts.googleapis.com')) return;
-      const isCore = coreNames.some(function (name) {
-        return el.href.includes(name);
+    return Promise.all(loadPromises).then(function () {
+      existingLinks.forEach(function (el) {
+        if (!el.href || el.href.includes('fonts.googleapis.com')) return;
+        const isCore = coreNames.some(function (name) {
+          return el.href.includes(name);
+        });
+        if (!isCore && !desiredHrefs.has(el.href)) {
+          el.remove();
+        }
       });
-      if (!isCore && !desiredHrefs.has(el.href)) {
-        el.remove();
-      }
     });
-
-    return Promise.all(loadPromises);
   }
 
   function runPageScripts(newDoc, targetUrl) {
@@ -506,17 +506,19 @@ function initVideoFeatures() {
 
           setTimeout(function () {
             requestAnimationFrame(function () {
-              labelEl.classList.remove('is-visible');
-              labelEl.classList.add('is-fading');
-              curtain.classList.remove('is-entering');
-              curtain.classList.add('is-exiting');
-              document.documentElement.classList.add('pt-incoming-active');
+              requestAnimationFrame(function () {
+                labelEl.classList.remove('is-visible');
+                labelEl.classList.add('is-fading');
+                curtain.classList.remove('is-entering');
+                curtain.classList.add('is-exiting');
+                document.documentElement.classList.add('pt-incoming-active');
 
-              setTimeout(function () {
-                curtain.remove();
-                document.documentElement.classList.remove('pt-incoming', 'pt-incoming-active');
-                isTransitioning = false;
-              }, exitDuration);
+                setTimeout(function () {
+                  curtain.remove();
+                  document.documentElement.classList.remove('pt-incoming', 'pt-incoming-active');
+                  isTransitioning = false;
+                }, exitDuration);
+              });
             });
           }, breathDelay);
         });

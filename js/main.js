@@ -762,11 +762,11 @@ function initFooterUtkarshScroll() {
     ticking = false;
     const rect = footer.getBoundingClientRect();
     const vh = window.innerHeight || document.documentElement.clientHeight;
-    // progress: 0 when footer top is at bottom of viewport (vh), 1 when footer top reaches 0
-    const raw = (vh - rect.top) / Math.max(1, vh);
+    // Start rising once the cityscape enters view and continue smoothly all the way to the bottom
+    const raw = (vh - rect.top - vh * 0.18) / Math.max(1, vh * 0.82);
     const p = Math.max(0, Math.min(1, raw));
-    const eased = 1 - Math.pow(1 - p, 2);
-    const offsetY = (1 - eased) * 130;
+    const maxTravel = window.innerWidth <= 640 ? 320 : (window.innerWidth <= 1024 ? 260 : 240);
+    const offsetY = (1 - p) * maxTravel;
     wordmark.style.transform = 'translate3d(-50%, ' + offsetY.toFixed(2) + '%, 0)';
   }
 

@@ -10,6 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initVideoFeatures();
   initWorkHoverReel();
+  initHeaderScrollHide();
+  initFooterUtkarshScroll();
 });
 
 /**
@@ -408,6 +410,8 @@ function initVideoFeatures() {
     if (typeof initSmoothScroll === 'function') initSmoothScroll();
     if (typeof initVideoFeatures === 'function') initVideoFeatures();
     if (typeof initWorkHoverReel === 'function') initWorkHoverReel();
+    if (typeof initHeaderScrollHide === 'function') initHeaderScrollHide();
+    if (typeof initFooterUtkarshScroll === 'function') initFooterUtkarshScroll();
   }
 
   function navigateWithCurtain(targetUrl, label, pushHistory) {
@@ -688,4 +692,92 @@ function initWorkHoverReel() {
   signal.addEventListener('abort', function () {
     if (rafId) cancelAnimationFrame(rafId);
   });
+}
+
+
+/**
+ * 7. Smart Hide-on-Scroll-Down / Show-on-Scroll-Up Header
+ */
+function initHeaderScrollHide() {
+  if (window._headerScrollAbort) {
+    window._headerScrollAbort.abort();
+    window._headerScrollAbort = null;
+  }
+
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  const controller = new AbortController();
+  window._headerScrollAbort = controller;
+
+  let lastScrollY = window.scrollY || 0;
+  let ticking = false;
+
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      const currentY = window.scrollY || 0;
+      const navLocked = document.body.classList.contains('nav-locked');
+
+      if (navLocked || currentY <= 80) {
+        header.classList.remove('is-hidden');
+      } else if (currentY > lastScrollY + 6) {
+        header.classList.add('is-hidden');
+      } else if (currentY < lastScrollY - 6) {
+        header.classList.remove('is-hidden');
+      }
+
+      lastScrollY = currentY;
+      ticking = false;
+    });
+  }, { passive: true, signal: controller.signal });
+}
+
+
+/**
+ * 8. Scroll-Linked Rise Animation for Footer "UTKARSH" Wordmark
+ */
+function initFooterUtkarshScroll() {
+  if (window._footerUtkarshAbort) {
+    window._footerUtkarshAbort.abort();
+    window._footerUtkarshAbort = null;
+  }
+
+  const footer = document.querySelector('.site-footer');
+  const wordmark = document.querySelector('.footer-giant-utkarsh');
+  if (!footer || !wordmark) return;
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion) {
+    wordmark.style.transform = 'translate3d(-50%, 0%, 0)';
+    return;
+  }
+
+  const controller = new AbortController();
+  window._footerUtkarshAbort = controller;
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const rect = footer.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    // progress: 0 when footer top is at bottom of viewport (vh), 1 when footer top reaches 0
+    const raw = (vh - rect.top) / Math.max(1, vh);
+    const p = Math.max(0, Math.min(1, raw));
+    const eased = 1 - Math.pow(1 - p, 2);
+    const offsetY = (1 - eased) * 130;
+    wordmark.style.transform = 'translate3d(-50%, ' + offsetY.toFixed(2) + '%, 0)';
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true, signal: controller.signal });
+  window.addEventListener('resize', onScroll, { passive: true, signal: controller.signal });
 }

@@ -8,8 +8,8 @@
    ========================================================================== */
 
 .hero-section {
-  padding: 0 0 var(--space-20);
-  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 0 0 clamp(6rem, 9vw, 9rem);
+  border-bottom: none;
   overflow: hidden;
 }
 
@@ -703,7 +703,37 @@
 }
 
 .work-section {
-  padding-bottom: clamp(2rem, 3.5vw, 3rem) !important;
+  position: relative;
+  overflow: hidden;
+  border-bottom: none !important;
+  border-radius: 50% / clamp(44px, 5.5vw, 76px);
+  background:
+    radial-gradient(circle at 82% 20%, rgba(255, 85, 32, 0.07) 0%, rgba(255, 85, 32, 0) 52%),
+    radial-gradient(circle at 18% 82%, rgba(255, 110, 64, 0.06) 0%, rgba(255, 110, 64, 0) 50%),
+    linear-gradient(180deg, #FCF9F6 0%, #F7EFE9 100%);
+  color: #111111;
+  padding-top: clamp(6rem, 9vw, 8.5rem) !important;
+  padding-bottom: clamp(6rem, 9vw, 8.5rem) !important;
+}
+
+.work-section .section-container {
+  position: relative;
+  z-index: 2;
+}
+
+.work-section #work-heading,
+.work-section .ds-work-title,
+.work-section .ds-tile-title {
+  color: #111111;
+}
+
+.work-section .ds-work-num,
+.work-section .ds-tile-meta {
+  color: #6B6560;
+}
+
+.work-section .ds-tile-stripe {
+  background-color: rgba(17, 17, 17, 0.14);
 }
 
 .section-description {
@@ -734,9 +764,9 @@
   }
 }
 
-/* ==========================================================================
-   Selected Work Section
-   ========================================================================== */
+.contact-section {
+  border-top: none !important;
+}
 
 .work-section {
   padding: var(--space-24) 0;
@@ -1313,7 +1343,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: clamp(1.25rem, 2vw, 1.85rem) var(--space-2);
+  padding: clamp(1.75rem, 2.75vw, 2.5rem) var(--space-2);
   text-decoration: none;
   color: var(--color-ink-primary);
   cursor: pointer;
@@ -1565,3 +1595,5 @@
 .ds-tile-title .ds-work-num {
   margin-right: 0.8em;
 }
+
+
